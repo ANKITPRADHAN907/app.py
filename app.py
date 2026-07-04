@@ -21,27 +21,20 @@ if st.button("Solve & Download"):
     if not api_key or not client:
         st.error("Please enter your API Key in the sidebar first.")
     else:
-        # 2. Now 'client' is defined, we can use it
         contents = [question]
         if uploaded_file:
             contents.append(PIL.Image.open(uploaded_file))
             
+        # The 'try' block starts here
         try:
             response = client.models.generate_content(
-                model="gemini-1.5-flash", 
+                model="gemini-2.0-flash", # Updated to a current stable model
                 contents=contents
             )
             st.markdown("### Solution:")
             st.write(response.text)
             st.download_button("Download Solution", response.text, file_name="solution.md")
+        
+        # You MUST include this part to fix the SyntaxError
         except Exception as e:
             st.error(f"Error during API call: {e}")
-try:
-            # UPDATE THIS LINE to a supported model
-            response = client.models.generate_content(
-                model="gemini-2.5-flash", 
-                contents=contents
-            )
-            st.markdown("### Solution:")
-            st.write(response.text)
-            st.download_button("Download Solution", response.text, file_name="solution.md")
