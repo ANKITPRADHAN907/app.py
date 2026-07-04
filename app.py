@@ -6,7 +6,7 @@ st.set_page_config(page_title="EE Numerical AI Agent")
 st.title("⚡ EE Numerical AI Agent")
 
 # Sidebar for API Key
-api_key = st.sidebar.text_input("AQ.Ab8RN6LegigpjLpr5YZysoJFmk_bAGuAspUQfAkWZ-Lz55e_Fg", type="Ankit")
+api_key = st.sidebar.text_input("AQ.Ab8RN6LegigpjLpr5YZysoJFmk_bAGuAspUQfAkWZ-Lz55e_Fg", type="password")
 
 # 1. Initialize client ONLY if the key is provided
 client = None
