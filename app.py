@@ -11,7 +11,7 @@ api_key = st.sidebar.text_input("AQ.Ab8RN6LegigpjLpr5YZysoJFmk_bAGuAspUQfAkWZ-Lz
 # 1. Initialize client ONLY if the key is provided
 client = None
 if api_key:
-    client = genai.Client(api_key=api_key)
+    client = generativeai.Client(api_key=api_key)
 
 # File Uploader
 uploaded_file = st.file_uploader("Upload your circuit diagram or problem", type=["jpg", "png"])
