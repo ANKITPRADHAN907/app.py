@@ -34,3 +34,9 @@ if st.button("Solve & Download"):
         
         # Download button
         st.download_button("Download Solution", response.text, file_name="solution.md")
+# Add this temporary debugging block in your app.py before the API call
+try:
+    response = client.models.generate_content(...)
+except Exception as e:
+    st.error(f"Full Error Details: {e}")
+    raise e # This keeps the traceback visible
