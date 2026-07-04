@@ -6,7 +6,7 @@ st.set_page_config(page_title="EE Numerical AI Agent")
 st.title("⚡ EE Numerical AI Agent")
 
 # Sidebar for API Key
-api_key = st.sidebar.text_input("AQ.Ab8RN6LegigpjLpr5YZysoJFmk_bAGuAspUQfAkWZ-Lz55e_Fg", type="password")
+api_key = st.sidebar.text_input("Enter your Gemini API Key", type="password")
 
 # 1. Initialize client ONLY if the key is provided
 client = None
@@ -36,3 +36,12 @@ if st.button("Solve & Download"):
             st.download_button("Download Solution", response.text, file_name="solution.md")
         except Exception as e:
             st.error(f"Error during API call: {e}")
+try:
+            # UPDATE THIS LINE to a supported model
+            response = client.models.generate_content(
+                model="gemini-2.5-flash", 
+                contents=contents
+            )
+            st.markdown("### Solution:")
+            st.write(response.text)
+            st.download_button("Download Solution", response.text, file_name="solution.md")
