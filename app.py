@@ -1,6 +1,6 @@
 import streamlit as st
 import PIL.Image
-from google import genai
+from google import generativeai
 
 # Setup
 st.set_page_config(page_title="EE Numerical AI Agent")
